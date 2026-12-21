@@ -68,6 +68,14 @@ jobs:
       - name: Generate bindings
         run: ./scripts/generate-bindings.sh
 
+      - name: Upload regenerated bindings (temporary CI inspection)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-bindings
+          path: bindings/
+          if-no-files-found: error
+
       - name: Fail if committed bindings are stale
         run: |
           if [ -n "$(git status --porcelain -- bindings)" ]; then
